@@ -1,0 +1,2 @@
+# Share route: /r/<slug> harus dilayani oleh public/r/index.html (SPA-style rewrite).
+/r/*  /r/index.html  200

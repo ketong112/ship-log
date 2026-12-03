@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ship Log — 2026 in Review</title>
+  <meta name="description" content="Year in review 2026 dari data publik GitHub, dibuat dengan Ship Log.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="share-page">
+  <header class="site-header">
+    <div class="wrap narrow">
+      <p class="kicker">Ship Log &middot; Netlify Unwrapped &mdash; Track 2</p>
+      <h1>2026 in Review</h1>
+      <p class="lede">Ringkasan setahun nge-ship di GitHub — dibuat dengan Ship Log.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="status" id="status">
+      <div class="loading" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Memuat review&hellip;</span>
+      </div>
+    </div>
+
+    <section class="review-section" id="review-section" hidden style="padding-top:24px">
+      <div id="review-output"></div>
+
+      <div class="readonly-note">
+        Ini halaman share read-only — datanya sama seperti yang dibuat pemiliknya.
+        Mau bikin review untuk akun GitHub-mu sendiri?
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="/">Buat review-ku</a>
+        <button type="button" class="btn btn-outline btn-sm" id="download-btn" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+          Download sebagai gambar
+        </button>
+        <span id="download-feedback" role="status" aria-live="polite" style="align-self:center;font-size:0.88rem;color:var(--accent)"></span>
+      </div>
+
+      <p class="data-note" style="padding-left:0;padding-right:0">Catatan data: statistik dihitung dari data publik GitHub — repo publik dan aktivitas 90 hari terakhir yang tersedia lewat API GitHub. Repo privat tidak pernah dihitung.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span class="mark">Ship Log &mdash; <em>Your 2026 in Review</em></span>
+      Built for Netlify Unwrapped &mdash; Track 2 &middot; Data from public GitHub &middot; by ardi ketong
+    </div>
+  </footer>
+
+  <script src="/js/render.js"></script>
+  <script src="/js/share.js"></script>
+</body>
+</html>
