@@ -36,14 +36,17 @@ returns 503 until a database is linked.
 ## Provision the database (manual steps, after linking the repo to Netlify)
 
 1. `netlify link` — link this repo to the Netlify site.
-2. `netlify db provision` — provision a Netlify Database for the site
-   (this injects `NETLIFY_DATABASE_URL` at runtime; nothing is hardcoded
-   in the code).
+2. `netlify db init` — interactive setup: provisions the Netlify Database
+   for the site (this injects `NETLIFY_DATABASE_URL` at runtime; nothing is
+   hardcoded in the code).
 3. Apply the schema once:
    `psql "$NETLIFY_DATABASE_URL" -f schema.sql`
    (or run the contents of `schema.sql` in the Netlify Database dashboard
    SQL editor).
-4. `netlify deploy --build` to deploy.
+4. `netlify deploy --build` to deploy a **draft (Deploy Preview)**.
+   ⚠️ DO NOT use `--prod` until 13–14 Dec — production deploy + submit
+   happen only then, and no new production deploys are allowed after the
+   15 Dec deadline until winners are announced (18 Dec).
 
 ## Files
 
