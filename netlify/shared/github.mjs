@@ -1,9 +1,12 @@
-// github.js — Public GitHub REST fetching for Ship Log (no token).
+// github.mjs — Public GitHub REST fetching for Ship Log (no token).
 //
 // Only unauthenticated public endpoints are used, so the data is limited to
 // what GitHub exposes publicly: the user's public repos and their public
 // events (last 90 days, up to 100 events). Stats derived from that data are
 // labelled honestly in the response (see dataNote / labels below).
+//
+// All user-facing strings are English (project rule: no Indonesian
+// anywhere outside the chat with the user).
 
 const API_BASE = 'https://api.github.com';
 const HEADERS = {
@@ -30,13 +33,6 @@ async function fetchJson(path) {
 const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December',
-];
-
-// Indonesian month names — the frontend renders busiestMonth as a plain
-// string and the UI is in Indonesian.
-const MONTH_NAMES_ID = [
-  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
 ];
 
 function monthIndex(dateStr) {
@@ -103,9 +99,9 @@ async function getUserStats(username) {
     (best, m, i) => (m.activity > best.count ? { month: m.month, monthIndex: i, count: m.activity } : best),
     { month: null, monthIndex: -1, count: 0 }
   );
-  // Frontend expects a plain month-name string (Indonesian, matching the UI),
-  // or null when there is no activity at all.
-  const busiestMonth = busiest.count > 0 ? MONTH_NAMES_ID[busiest.monthIndex] : null;
+  // Frontend expects a plain month-name string, or null when there is
+  // no activity at all.
+  const busiestMonth = busiest.count > 0 ? MONTH_NAMES[busiest.monthIndex] : null;
 
   // Public commits in the last 90 days (PushEvent payload.size).
   let recentPublicCommits = 0;
@@ -168,17 +164,17 @@ async function getUserStats(username) {
     // Frontend expects a 12-number array for the timeline.
     monthlyActivity: dataMonths.map((m) => m.activity),
     recentPublicCommits,
-    recentPublicCommitsLabel: '90 hari terakhir',
+    recentPublicCommitsLabel: 'last 90 days',
     longestStreak: longestStreakDays,
     longestStreakDays,
-    longestStreakDaysLabel: 'berdasarkan aktivitas publik 90 hari terakhir',
+    longestStreakDaysLabel: 'based on public activity from the last 90 days',
     firstRepo2026,
     dataMonths,
     dataNote:
-      'Data dari API publik GitHub tanpa token: repo publik (maks. 100, diurutkan terakhir diperbarui) ' +
-      'dan event publik (maks. 100, 90 hari terakhir). Bulan tanpa data = 0 — itu bisa berarti ' +
-      'tidak ada aktivitas publik, atau aktivitasnya di luar jangkauan data publik ini.',
+      'Data from GitHub\'s public API without a token: public repos (max 100, sorted by last updated) ' +
+      'and public events (max 100, last 90 days). A month with no data shows 0 — that can mean ' +
+      'no public activity, or activity outside the reach of this public data.',
   };
 }
 
-module.exports = { getUserStats, GitHubError };
+export { getUserStats, GitHubError };
