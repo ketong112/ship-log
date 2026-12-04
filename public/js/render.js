@@ -6,8 +6,8 @@
 (function (global) {
   "use strict";
 
-  var MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
-  var MONTH_FULL = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+  var MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var MONTH_FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
   var LANG_COLORS = {
     JavaScript: "#f1e05a", TypeScript: "#3178c6", Python: "#3572A5",
@@ -126,7 +126,7 @@
       var height = m.count > 0 ? Math.max(8, Math.round((m.count / maxMonth) * 100)) : 4;
       return '<div class="month">' +
         '<span class="count">' + fmt(m.count) + '</span>' +
-        '<div class="bar' + (m.count === 0 ? " zero" : "") + '" style="height:' + height + '%" title="' + esc(m.month) + ': ' + fmt(m.count) + ' aktivitas"></div>' +
+        '<div class="bar' + (m.count === 0 ? " zero" : "") + '" style="height:' + height + '%" title="' + esc(m.month) + ': ' + fmt(m.count) + ' activity"></div>' +
         '<span class="name">' + esc(m.month) + '</span>' +
         '</div>';
     }).join("");
@@ -145,7 +145,7 @@
             '</div>' +
           '</li>';
         }).join("") + '</ul>'
-      : '<p class="timeline-note">Tidak ada repo publik dengan bintang di tahun 2026.</p>';
+      : '<p class="timeline-note">No public repos with stars in 2026.</p>';
 
     var langs = review.languages.length
       ? '<ul class="lang-list">' + review.languages.map(function (l) {
@@ -155,10 +155,10 @@
             '<span class="lang-pct">' + l.pct + '%</span>' +
           '</li>';
         }).join("") + '</ul>'
-      : '<p class="timeline-note">Tidak ada data bahasa dari repo publik.</p>';
+      : '<p class="timeline-note">No language data from public repos.</p>';
 
     var avatar = review.avatarUrl
-      ? '<img class="avatar" src="' + esc(review.avatarUrl) + '" alt="Avatar GitHub ' + esc(review.username) + '" loading="lazy">'
+      ? '<img class="avatar" src="' + esc(review.avatarUrl) + '" alt="GitHub avatar ' + esc(review.username) + '" loading="lazy">'
       : "";
 
     return '' +
@@ -167,26 +167,26 @@
           avatar +
           '<div class="who">' +
             '<h2>' + esc(review.displayName) + ' <em>&middot; 2026 in Review</em></h2>' +
-            '<p><a href="' + esc(review.profileUrl) + '" target="_blank" rel="noopener" style="color:#c3cede">@' + esc(review.username) + ' di GitHub</a></p>' +
+            '<p><a href="' + esc(review.profileUrl) + '" target="_blank" rel="noopener" style="color:#c3cede">@' + esc(review.username) + ' on GitHub</a></p>' +
           '</div>' +
           '<div class="year-badge">2026<small>Year in Review</small></div>' +
         '</header>' +
         '<div class="review-body">' +
-          '<h3><span class="rule"></span>Angka besarmu di 2026</h3>' +
+          '<h3><span class="rule"></span>Your big numbers in 2026</h3>' +
           '<div class="stat-grid">' +
-            statCard(ICONS.repo, fmt(review.totalRepos), "Total repo publik", "") +
-            statCard(ICONS.spark, fmt(review.reposCreated2026), "Repo dibuat di 2026", "") +
-            statCard(ICONS.star, fmt(review.totalStars), "Total bintang", "di semua repo publik") +
-            statCard(ICONS.code, esc(review.topLanguage), "Bahasa dominan", "") +
-            statCard(ICONS.calendar, esc(review.busiestMonth), "Bulan tersibuk", "") +
-            statCard(ICONS.flame, fmt(review.longestStreak) + " hari", "Streak terpanjang", "hari aktif berturut-turut") +
+            statCard(ICONS.repo, fmt(review.totalRepos), "Total public repos", "") +
+            statCard(ICONS.spark, fmt(review.reposCreated2026), "Repos created in 2026", "") +
+            statCard(ICONS.star, fmt(review.totalStars), "Total stars", "across all public repos") +
+            statCard(ICONS.code, esc(review.topLanguage), "Top language", "") +
+            statCard(ICONS.calendar, esc(review.busiestMonth), "Busiest month", "") +
+            statCard(ICONS.flame, fmt(review.longestStreak) + " days", "Longest streak", "consecutive active days") +
           '</div>' +
-          '<h3><span class="rule"></span>Perjalanan 12 bulan</h3>' +
+          '<h3><span class="rule"></span>12-month journey</h3>' +
           '<div class="timeline">' + timeline + '</div>' +
-          '<p class="timeline-note">Jumlah aktivitas publik per bulan (repo dibuat &amp; event tercatat).</p>' +
-          '<h3><span class="rule"></span>Repo paling bersinar</h3>' +
+          '<p class="timeline-note">Public activity per month (repos created &amp; recorded events).</p>' +
+          '<h3><span class="rule"></span>Top repos</h3>' +
           repos +
-          '<h3><span class="rule"></span>Bahasa yang paling sering dipakai</h3>' +
+          '<h3><span class="rule"></span>Most used languages</h3>' +
           langs +
         '</div>' +
       '</article>';

@@ -36,7 +36,7 @@
     showStatus(
       '<div class="loading" role="status" aria-live="polite">' +
         '<span class="spinner" aria-hidden="true"></span>' +
-        "<span>Menghitung 2026-nya <strong>&nbsp;@" + escapeHtml(username) + "</strong>&nbsp;&mdash; mengambil repo &amp; aktivitas publik dari GitHub&hellip;</span>" +
+        "<span>Crunching 2026 for <strong>&nbsp;@" + escapeHtml(username) + "</strong>&nbsp;&mdash; fetching public repos &amp; activity from GitHub&hellip;</span>" +
       "</div>"
     );
   }
@@ -57,18 +57,18 @@
     generateBtn.disabled = busy;
     exampleBtn.disabled = busy;
     input.disabled = busy;
-    generateBtn.innerHTML = busy ? "Menghitung&hellip;" : generateBtn.dataset.label || "Buat review-ku";
+    generateBtn.innerHTML = busy ? "Crunching&hellip;" : generateBtn.dataset.label || "Create my review";
   }
 
   async function generate(username) {
     username = String(username || "").trim().replace(/^@/, "");
     if (!username) {
-      showError("Username kosong.", "Masukkan dulu username GitHub yang mau dibuat review-nya.");
+      showError("Empty username.", "Enter a GitHub username first.");
       input.focus();
       return;
     }
     if (!/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(username)) {
-      showError("Username tidak valid.", "Username GitHub hanya boleh berisi huruf, angka, dan tanda hubung (maks. 39 karakter).");
+      showError("Invalid username.", "A GitHub username may only contain letters, numbers, and hyphens (max 39 characters).");
       return;
     }
 
@@ -93,23 +93,23 @@
       if (!res.ok) {
         if (res.status === 404) {
           showError(
-            "Username tidak ditemukan.",
-            "GitHub tidak mengenal @" + username + ". Periksa ejaannya, lalu coba lagi."
+            "Username not found.",
+            "GitHub does not know @" + username + ". Check the spelling and try again."
           );
         } else if (res.status === 429 || res.status === 403) {
           showError(
-            "Rate limit GitHub tercapai.",
-            "Terlalu banyak permintaan ke API GitHub saat ini. Tunggu beberapa menit lalu coba lagi."
+            "GitHub rate limit reached.",
+            "Too many requests to the GitHub API right now. Wait a few minutes and try again."
           );
         } else if (res.status >= 500) {
           showError(
-            "Server sedang bermasalah.",
-            "Fungsi generate gagal merespons (" + res.status + "). Coba lagi sebentar lagi."
+            "Server error.",
+            "The generate function failed to respond (" + res.status + "). Try again shortly."
           );
         } else {
           showError(
-            "Gagal membuat review.",
-            (data && data.error) || ("Server merespons dengan status " + res.status + ".")
+            "Failed to create review.",
+            (data && data.error) || ("The server responded with status " + res.status + ".")
           );
         }
         return;
@@ -117,7 +117,7 @@
 
       var review = window.ShipLogRender.renderReview(output, data);
       if (!review) {
-        showError("Data tidak lengkap.", "Server mengembalikan respons yang tidak bisa dibaca. Coba lagi sebentar lagi.");
+        showError("Incomplete data.", "The server returned a response that could not be read. Try again shortly.");
         return;
       }
 
@@ -136,8 +136,8 @@
       document.getElementById("review-card").scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (err) {
       showError(
-        "Tidak bisa terhubung ke server.",
-        "Periksa koneksi internetmu, lalu coba lagi. (" + (err && err.message ? err.message : "network error") + ")"
+        "Could not connect to the server.",
+        "Check your internet connection and try again. (" + (err && err.message ? err.message : "network error") + ")"
       );
     } finally {
       setBusy(false);
@@ -148,7 +148,7 @@
     var url = shareInput.value;
     if (!url) return;
     function done() {
-      copyFeedback.textContent = "Link tersalin.";
+      copyFeedback.textContent = "Link copied.";
       setTimeout(function () { copyFeedback.textContent = ""; }, 3000);
     }
     function fallback() {
@@ -157,7 +157,7 @@
         document.execCommand("copy");
         done();
       } catch (e) {
-        copyFeedback.textContent = "Gagal menyalin — salin manual dari kolom di atas.";
+        copyFeedback.textContent = "Copy failed — copy manually from the field above.";
       }
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -173,7 +173,7 @@
       var s = document.createElement("script");
       s.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
       s.onload = function () { html2canvasLoaded = true; resolve(); };
-      s.onerror = function () { reject(new Error("CDN html2canvas tidak bisa dimuat")); };
+      s.onerror = function () { reject(new Error("html2canvas CDN could not be loaded")); };
       document.head.appendChild(s);
     });
   }
@@ -183,7 +183,7 @@
     if (!card) return;
     downloadBtn.disabled = true;
     var originalLabel = downloadBtn.innerHTML;
-    downloadBtn.textContent = "Menyiapkan gambar\u2026";
+    downloadBtn.textContent = "Preparing image\u2026";
     try {
       await loadHtml2Canvas();
       var canvas = await window.html2canvas(card, { backgroundColor: "#ffffff", scale: 2, useCORS: true });
@@ -192,7 +192,7 @@
       a.href = canvas.toDataURL("image/png");
       a.click();
     } catch (err) {
-      copyFeedback.textContent = "Gagal membuat gambar: " + err.message + ". Coba lagi.";
+      copyFeedback.textContent = "Failed to create image: " + err.message + ". Try again.";
     } finally {
       downloadBtn.disabled = false;
       downloadBtn.innerHTML = originalLabel;

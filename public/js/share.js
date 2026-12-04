@@ -39,7 +39,7 @@
   async function load() {
     var slug = slugFromPath();
     if (!slug) {
-      showInfo("Link tidak lengkap.", "Alamat ini tidak memuat slug review. Buat review baru dari halaman utama.");
+      showInfo("Incomplete link.", "This URL has no review slug. Create a new review from the homepage.");
       return;
     }
 
@@ -49,21 +49,21 @@
       try { data = await res.json(); } catch (e) { data = null; }
 
       if (res.status === 404) {
-        showError("Review tidak ditemukan.", "Link ini mungkin sudah dihapus atau slug-nya salah ketik.");
+        showError("Review not found.", "This link may have been deleted or the slug mistyped.");
         return;
       }
       if (res.status === 429 || res.status === 403) {
-        showError("Rate limit GitHub tercapai.", "Terlalu banyak permintaan ke API GitHub saat ini. Coba buka lagi beberapa menit lagi.");
+        showError("GitHub rate limit reached.", "Too many requests to the GitHub API right now. Try again in a few minutes.");
         return;
       }
       if (!res.ok) {
-        showError("Gagal memuat review.", (data && data.error) || ("Server merespons dengan status " + res.status + "."));
+        showError("Failed to load review.", (data && data.error) || ("The server responded with status " + res.status + "."));
         return;
       }
 
       var review = window.ShipLogRender.renderReview(output, data);
       if (!review) {
-        showError("Data tidak lengkap.", "Server mengembalikan respons yang tidak bisa dibaca.");
+        showError("Incomplete data.", "The server returned a response that could not be read.");
         return;
       }
 
@@ -74,8 +74,8 @@
       downloadBtn.hidden = false;
     } catch (err) {
       showError(
-        "Tidak bisa terhubung ke server.",
-        "Periksa koneksi internetmu, lalu muat ulang halaman ini. (" + (err && err.message ? err.message : "network error") + ")"
+        "Could not connect to the server.",
+        "Check your internet connection, then reload this page. (" + (err && err.message ? err.message : "network error") + ")"
       );
     }
   }
@@ -86,7 +86,7 @@
       var s = document.createElement("script");
       s.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
       s.onload = function () { html2canvasLoaded = true; resolve(); };
-      s.onerror = function () { reject(new Error("CDN html2canvas tidak bisa dimuat")); };
+      s.onerror = function () { reject(new Error("html2canvas CDN could not be loaded")); };
       document.head.appendChild(s);
     });
   }
@@ -96,7 +96,7 @@
     if (!card) return;
     downloadBtn.disabled = true;
     var originalLabel = downloadBtn.innerHTML;
-    downloadBtn.textContent = "Menyiapkan gambar\u2026";
+    downloadBtn.textContent = "Preparing image\u2026";
     try {
       await loadHtml2Canvas();
       var canvas = await window.html2canvas(card, { backgroundColor: "#ffffff", scale: 2, useCORS: true });
@@ -105,7 +105,7 @@
       a.href = canvas.toDataURL("image/png");
       a.click();
     } catch (err) {
-      downloadFeedback.textContent = "Gagal membuat gambar: " + err.message + ". Coba lagi.";
+      downloadFeedback.textContent = "Failed to create image: " + err.message + ". Try again.";
     } finally {
       downloadBtn.disabled = false;
       downloadBtn.innerHTML = originalLabel;

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ship Log — Your 2026 in Review</title>
-  <meta name="description" content="Ship Log merangkum tahun 2026-mu di GitHub: repo, bintang, bahasa, dan bulan tersibuk — dalam satu halaman year in review yang bisa dibagikan.">
+  <meta name="description" content="Ship Log sums up your 2026 on GitHub: repos, stars, languages, and your busiest month — on one shareable year-in-review page.">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
     <div class="wrap narrow">
       <p class="kicker">Netlify Unwrapped &middot; Track 2</p>
       <h1>Ship Log &mdash; <em>Your 2026 in Review</em></h1>
-      <p class="lede">Setahun nge-ship, dirangkum jadi satu halaman. Masukkan username GitHub-mu dan lihat angka, repo, dan momen terbaikmu di 2026.</p>
+      <p class="lede">A year of shipping, summed up on one page. Enter your GitHub username and see your numbers, repos, and best moments of 2026.</p>
 
       <div class="generator">
         <form class="generator-form" id="generate-form" novalidate>
@@ -22,7 +22,7 @@
             id="username"
             name="username"
             class="input-username"
-            placeholder="Username GitHub, contoh: ketong112"
+            placeholder="GitHub username, e.g. ketong112"
             autocomplete="off"
             autocapitalize="off"
             spellcheck="false"
@@ -30,9 +30,9 @@
           >
           <button type="submit" class="btn btn-gold" id="generate-btn">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
-            Buat review-ku
+            Create my review
           </button>
-          <button type="button" class="btn btn-ghost" id="example-btn">Lihat contoh</button>
+          <button type="button" class="btn btn-ghost" id="example-btn">See an example</button>
         </form>
 
         <div class="status" id="status" hidden></div>
@@ -46,21 +46,21 @@
 
       <div class="review-actions" id="review-actions" hidden>
         <div class="share-box">
-          <label for="share-url" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Link shareable</label>
+          <label for="share-url" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Shareable link</label>
           <input type="text" id="share-url" readonly value="">
           <button type="button" class="btn btn-dark btn-sm" id="copy-btn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            Salin link
+            Copy link
           </button>
         </div>
         <button type="button" class="btn btn-outline btn-sm" id="download-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
-          Download sebagai gambar
+          Download as image
         </button>
         <span id="copy-feedback" role="status" aria-live="polite" style="align-self:center;font-size:0.88rem;color:var(--accent)"></span>
       </div>
 
-      <p class="data-note">Catatan data: statistik dihitung dari data publik GitHub — repo publik dan aktivitas 90 hari terakhir yang tersedia lewat API GitHub. Repo privat tidak pernah dihitung.</p>
+      <p class="data-note">Data note: stats are computed from public GitHub data — public repos and the last 90 days of activity available via the GitHub API. Private repos are never counted.</p>
     </section>
   </main>
 
