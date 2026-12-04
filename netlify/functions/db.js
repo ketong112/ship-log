@@ -1,8 +1,11 @@
 // db.js — Postgres helper for Ship Log (Netlify Database).
 //
-// The connection string comes from the NETLIFY_DATABASE_URL environment
-// variable, which Netlify Database injects at runtime. No secret is ever
-// written in code.
+// The connection string comes from the NETLIFY_DB_URL environment
+// variable, which Netlify Database injects at runtime. (The legacy
+// NETLIFY_DATABASE_URL from the old Neon extension is NOT set by
+// Netlify Database — reading it alone leaves the cache dead. It is
+// kept only as a fallback for local dev.) No secret is ever written
+// in code.
 //
 // If the variable is missing (local dev without a linked database, or the
 // database is not provisioned yet), every cache function becomes a no-op:
@@ -10,7 +13,7 @@
 // db:false. Nothing here may throw for that reason.
 const { Pool } = require('pg');
 
-const connectionString = process.env.NETLIFY_DATABASE_URL || '';
+const connectionString = process.env.NETLIFY_DB_URL || process.env.NETLIFY_DATABASE_URL || '';
 
 let pool = null;
 if (connectionString) {
