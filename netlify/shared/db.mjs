@@ -19,10 +19,13 @@ const connectionString = process.env.NETLIFY_DB_URL || process.env.NETLIFY_DATAB
 
 let pool = null;
 if (connectionString) {
+  // The hosted database (Neon) requires SSL; the local dev database
+  // does not support it, so SSL is only enabled for non-local hosts.
+  const isLocal = /localhost|127\.0\.0\.1/.test(connectionString);
   pool = new Pool({
     connectionString,
     max: 5,
-    ssl: { rejectUnauthorized: false },
+    ssl: isLocal ? false : { rejectUnauthorized: false },
   });
   pool.on('error', (err) => {
     console.error('[db] idle pool error:', err.message);
